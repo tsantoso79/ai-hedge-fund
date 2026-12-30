@@ -2,14 +2,48 @@
 
 This is a proof of concept for an AI-powered hedge fund.  The goal of this project is to explore the use of AI to make trading decisions.  This project is for **educational** purposes only and is not intended for real trading or investment.
 
+This project simulates how a group of analysts might make portfolio decisions for selected stocks. The analysts examine the available company and market data. A risk step checks position limits, and a portfolio manager turns the signals into proposed actions and quantities.
+
+[Code guide](#code-guide) · [How to Install](#how-to-install) · [How to Run](#how-to-run)
+
+```mermaid
+flowchart TD
+    A["Tickers and historical data"]
+    B["Analyst signals"]
+    C{"Position limits"}
+    D["Proposed portfolio actions"]
+    E["Inspect one decision"]
+    F["Simulate trades over time"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    D --> F
+    classDef input fill:#DBEAFE,stroke:#2563EB,color:#172554
+    class A,D input
+    classDef check fill:#FEF3C7,stroke:#B45309,color:#451A03
+    class C check
+    classDef action fill:#D1FAE5,stroke:#047857,color:#022C22
+    class E action
+    classDef paper fill:#EDE9FE,stroke:#7C3AED,color:#2E1065
+    class B,F paper
+```
+
+| Question | Which workflow answers it? |
+| --- | --- |
+| Why did the model suggest a position? | [Analysis](src/main.py) returns the proposed decisions and the analyst signals that informed them. |
+| What would those decisions have done over time? | [Backtesting](src/backtesting/engine.py) applies simulated trades to a portfolio and compares performance with SPY. |
+
+These workflows produce recommendations and simulated holdings. They do not route orders to a brokerage account.
+
 ## Code guide
 
-[Source snapshot · main · 06602cb0](https://github.com/tsantoso79/ai-hedge-fund/tree/06602cb0798841dca8ff8336d59e2057b87c1ec4) · 263 tracked files · No pull requests recorded for this repository at review time.
+[Source snapshot · main · 06602cb0](https://github.com/tsantoso79/ai-hedge-fund/tree/06602cb0798841dca8ff8336d59e2057b87c1ec4) · 263 tracked files
 
 <details>
 <summary><strong>From analyst signals to simulated portfolios</strong></summary>
 
-The application combines analyst models into proposed portfolio decisions. A historical engine evaluates the resulting decisions in simulation. The optional browser interface uses FastAPI, React, TypeScript and Vite. [`pyproject.toml`](https://github.com/tsantoso79/ai-hedge-fund/blob/06602cb0798841dca8ff8336d59e2057b87c1ec4/pyproject.toml) defines the Python and Poetry dependencies and the backtester command.
+The optional browser interface uses FastAPI, React, TypeScript and Vite. [`pyproject.toml`](https://github.com/tsantoso79/ai-hedge-fund/blob/06602cb0798841dca8ff8336d59e2057b87c1ec4/pyproject.toml) defines the Python and Poetry dependencies and the backtester command.
 
 ### Analysis and historical evaluation
 
