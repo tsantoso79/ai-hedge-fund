@@ -36,6 +36,15 @@ flowchart TD
 
 These workflows produce recommendations and simulated holdings. They do not route orders to a brokerage account.
 
+## Windows launcher setup
+
+Two different scripts are named `run.bat`. Choose the directory first.
+
+- **Browser app.** Start in `app`, where [run.bat](app/run.bat) expects `backend`, `frontend` and a parent `.env`. Check Python, Poetry, Node and npm. If Poetry moved, adjust its discovery block or the local PATH. Keep API keys in private configuration. Check backend port 8000 and frontend port 5173 together with the browser URL. The script can install dependencies and its shutdown routine targets all Node and Uvicorn processes by name. Review that cleanup before using it on a shared development machine.
+- **Docker.** [docker/run.bat](docker/run.bat) currently falls through to `:show_help` and reaches `goto :eof` before `:parse_args`. Moving the file will not repair that control flow. A fix needs to route normal startup to argument parsing while retaining explicit help. Validate help, invalid input and an isolated Compose configuration before relying on it.
+
+If a desktop shortcut is used, set its **Start in** folder to the chosen script directory. The application script relies on relative paths.
+
 ## Code guide
 
 [Source snapshot · main · 06602cb0](https://github.com/tsantoso79/ai-hedge-fund/tree/06602cb0798841dca8ff8336d59e2057b87c1ec4) · 263 tracked files
